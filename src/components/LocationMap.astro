@@ -1,0 +1,76 @@
+---
+/**
+ * Shared Google Maps location block for 5 Star Limousine Service.
+ *
+ * variant="card"    renders only the framed iframe (contact page sidebar).
+ * variant="section" renders a location band (homepage): heading, map, address
+ *                   and a "Get directions" link.
+ *
+ * The embed and directions URLs are derived from site.address — no hardcoded
+ * address, no place ID and no API key.
+ */
+import site from '../data/site';
+
+interface Props {
+  variant?: 'card' | 'section';
+}
+
+const { variant = 'section' } = Astro.props;
+
+const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+---
+
+{
+  variant === 'card' ? (
+    <div class="card-dark overflow-hidden p-0">
+      <iframe
+        src={mapEmbed}
+        title="5 Star Limousine Service location map"
+        class="h-[300px] w-full border-0 grayscale-[35%] contrast-[1.05]"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  ) : (
+    <section class="container-site py-14 md:py-20" aria-labelledby="location-map-heading">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-6 max-w-2xl">
+          <p class="eyebrow mb-3">5 Star Limousine Service</p>
+          <h2
+            id="location-map-heading"
+            class="heading-gold font-display text-3xl font-bold md:text-4xl"
+          >
+            Anaheim Location
+          </h2>
+          <div class="gold-rule mt-4"></div>
+        </div>
+
+        <div class="card-dark overflow-hidden p-0">
+          <iframe
+            src={mapEmbed}
+            title="5 Star Limousine Service location map"
+            class="h-[300px] w-full border-0 grayscale-[35%] contrast-[1.05] md:h-[380px]"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <address class="not-italic text-sm text-white/75">{fullAddress}</address>
+          <a
+            href={mapLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-fit items-center gap-2 text-sm font-semibold text-gold hover:underline"
+          >
+            Get directions
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}

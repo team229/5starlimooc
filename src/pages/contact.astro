@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import NumberCaptcha from '../components/NumberCaptcha.astro';
+import LocationMap from '../components/LocationMap.astro';
 import site, { tracking } from '../data/site';
 
 const socials = [
@@ -16,7 +17,6 @@ const socials = [
   { name: 'youtube' as const, href: site.social.youtube, label: 'YouTube' },
 ];
 
-const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`)}&output=embed`;
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`)}`;
 
 const inputClass =
@@ -78,16 +78,7 @@ const inputClass =
           </div>
         </div>
 
-        <div class="card-dark overflow-hidden p-0">
-          <iframe
-            src={mapEmbed}
-            title="5 Star Limousine Service location map"
-            class="h-[300px] w-full border-0 grayscale-[35%] contrast-[1.05]"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
-        </div>
+        <LocationMap variant="card" />
       </div>
 
       <!-- form -->
