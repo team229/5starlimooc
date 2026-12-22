@@ -25,6 +25,10 @@ export const HAND_BUILT = [
  * from the original WordPress install.
  */
 export const EXCLUDE_PATHS = [
+  '/hollywood-tour/',
+  '/prom-limo-rental/',
+  '/quinceanera-limo-rental/',
+  '/chrysler-300-limo-rental/',
   '/404',
   '/404-2/',
   '/thankyou/',
