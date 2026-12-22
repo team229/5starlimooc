@@ -274,6 +274,59 @@
    "type": "p",
    "text": "Ready to plan your next event? Choose 5 Star Limousine & Transportation Services for comfortable, stylish, and convenient group transportation in Orange County.",
    "html": "<strong>Ready to plan your next event? Choose 5 Star Limousine & Transportation Services for comfortable, stylish, and convenient group transportation in Orange County.</strong>"
+  },
+  {
+   "type": "h2",
+   "text": "Group size at a glance"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Group",
+     "What to ask for",
+     "Why"
+    ],
+    [
+     "2 to 6",
+     "Executive SUV or sedan",
+     "Luggage space and comfort for airport runs."
+    ],
+    [
+     "6 to 9",
+     "Chrysler 300 stretch",
+     "The classic limo for weddings and date nights."
+    ],
+    [
+     "9 to 12",
+     "Hummer or Escalade stretch",
+     "More room for proms and birthdays."
+    ],
+    [
+     "12 to 14",
+     "Mercedes Sprinter limo",
+     "Stand-up headroom and luggage for airport groups."
+    ],
+    [
+     "14 to 30",
+     "Party bus",
+     "Lounge seating, sound and room to move."
+    ]
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Seats are not the same as comfort"
+  },
+  {
+   "type": "p",
+   "text": "A vehicle rated for 14 passengers is comfortable for a smaller group with formal wear or luggage. For weddings, count gowns and bouquets. For airport runs, count suitcases first: six people with twelve bags need a Sprinter, not an SUV. Ask dispatch to match both headcount and bags.",
+   "html": "A vehicle rated for 14 passengers is comfortable for a smaller group with formal wear or luggage. For weddings, count gowns and bouquets. For airport runs, count suitcases first: six people with twelve bags need a Sprinter, not an SUV. Ask dispatch to match both headcount and bags."
+  },
+  {
+   "type": "p",
+   "text": "Browse the <a href=\"/fleet/\">fleet</a>, the <a href=\"/services/\">services</a>, or call (714) 313-9173 with your headcount and bags.",
+   "html": "Browse the <a href=\"/fleet/\">fleet</a>, the <a href=\"/services/\">services</a>, or call (714) 313-9173 with your headcount and bags."
   }
  ],
  "images": [
