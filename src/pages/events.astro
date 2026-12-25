@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site';
+import { fleet } from '../data/fleet';
+
+const tel = site.phone.replace(/[^\d+]/g, '');
+
+const fleetPicks = fleet.filter((v) =>
+  ['party-bus-rental', 'mercedes-sprinter-limo-bus', 'luxury-suv-service'].includes(v.slug)
+);
+
+const IMG = {
+  wfHero: '/images/events/homecoming-limo-party-bus-orange-county.webp',
+  wfInterior: '/images/wp-content/uploads/2026/09/mercedes-sprinter-limo-300x200.webp',
+  sbHero: '/images/heroes/concerts.jpg',
+  sbBus: '/images/wp-content/uploads/2026/09/party-bus-1024x683.webp',
+};
+
+const faqs = [
+  {
+    q: 'How far in advance should we book for Winter Formal or the Super Bowl?',
+    a: 'As early as possible. Winter Formal dates cluster in early January and Super Bowl weekend fills fast, so reserve your vehicle as soon as your date and group size are set.',
+  },
+  {
+    q: 'Can you pick up multiple groups at different addresses?',
+    a: 'Yes. We plan a custom multi-stop route with you: home pickups, photo stops, dinner, the venue, and a safe ride home so the whole group stays together.',
+  },
+  {
+    q: 'How far is SoFi Stadium from Orange County?',
+    a: 'SoFi Stadium is in Inglewood, roughly 30 minutes from our Orange County service area depending on traffic. We build in extra time on game day and plan the pickup after the final whistle.',
+  },
+  {
+    q: 'Are your chauffeurs safe for a school event?',
+    a: 'Every chauffeur is licensed, insured, and professional. We run a strict no-substance policy for school events and keep parents in the loop, so everyone gets home safely.',
+  },
+];
+---
+
+<BaseLayout
+  title="Winter Formal & Super Bowl 2027 Limo & Party Bus | 5 Star Limo OC"
+  description="Limo and party bus transportation for Winter Formal in early January and Super Bowl LXI at SoFi Stadium on Feb 14, 2027. Safe, professional chauffeurs across Orange County. Call 714-605-4550."
+  path="/events/"
+  image={IMG.sbHero}
+  breadcrumbs={[{ name: 'Events', href: '' }]}
+  faq={faqs}
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-line py-16 md:py-24">
+    <div class="pointer-events-none absolute inset-0" style="background:
+      radial-gradient(circle at 12% 0%, rgba(212,175,55,0.16) 0%, transparent 42%),
+      radial-gradient(circle at 88% 100%, rgba(198,155,64,0.10) 0%, transparent 45%);"></div>
+    <div class="container-site relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[11px] font-extrabold tracking-[0.18em] text-gold uppercase">
+          Seasonal Events 2026–2027
+        </span>
+        <h1 class="mt-5 font-display text-3xl font-bold leading-[1.12] text-white md:text-5xl">
+          Winter Formal &amp; Super Bowl Rides
+        </h1>
+        <p class="mt-5 max-w-[60ch] text-[15px] leading-[1.85] text-white/75 md:text-base">
+          Two big events, one trusted fleet. 5 Star Limo OC handles the whole night for your group: multiple pickups, photo stops, the venue, and a safe ride home. Book for Winter Formal in early January, or lock in Super Bowl LXI at SoFi Stadium on Sunday, February 14, 2027.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={`tel:${tel}`} class="btn-gold">
+            <Icon name="phone" class="h-4 w-4" />
+            Call {site.phoneDisplay}
+          </a>
+          <a href="/contact/" class="btn-outline">Get a Free Quote</a>
+        </div>
+        <p class="mt-5 text-[13px] text-white/45">Temporary preview page · Serving Orange County, Los Angeles &amp; Inglewood</p>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-gold/25">
+        <img src={IMG.sbHero} alt="Luxury group transportation for a big game-day event" class="aspect-[16/10] w-full object-cover" loading="eager" width="1280" height="800" />
+      </div>
+    </div>
+  </section>
+
+  <!-- WINTER FORMAL -->
+  <section id="winter-formal" class="border-b border-line bg-black/40 py-16 md:py-20 scroll-mt-24">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div class="order-2 lg:order-1">
+        <p class="eyebrow">Early January · High-School Formal</p>
+        <h2 class="mt-4 font-display text-2xl font-bold text-white md:text-[34px]">Winter Formal Transportation</h2>
+        <p class="mt-5 text-[15px] leading-[1.85] text-white/75">
+          Winter Formal is a school event like prom, just earlier in the year. Your group deserves a ride that feels as special as the night itself. We coordinate every pickup, keep the group together, and get everyone home safely.
+        </p>
+        <ul class="mt-6 grid gap-3.5">
+          {[
+            'Parent-approved, licensed chauffeurs and a strict no-substance policy.',
+            'Multi-stop routes: home pickups, photo spots, dinner, the dance, and after.',
+            'Limos and party buses for groups of all sizes.',
+            'LED lighting, premium sound, and room for the whole crew.',
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-[15px] leading-snug text-white/80">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold/40">
+                <Icon name="check" class="h-3 w-3 text-gold" />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={`tel:${tel}`} class="btn-gold">Book Winter Formal</a>
+          <a href="#fleet" class="btn-outline">See the Fleet</a>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2 grid gap-4">
+        <figure class="overflow-hidden rounded-2xl border border-gold/20">
+          <img src={IMG.wfHero} alt="Homecoming and winter formal limo transportation in Orange County" class="aspect-[16/10] w-full object-cover" loading="lazy" width="1200" height="800" />
+        </figure>
+        <figure class="overflow-hidden rounded-2xl border border-gold/20">
+          <img src={IMG.wfInterior} alt="Sprinter limo interior for formal group transportation" class="aspect-[16/9] w-full object-cover" loading="lazy" width="1200" height="800" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPER BOWL -->
+  <section id="super-bowl" class="border-b border-line py-16 md:py-20 scroll-mt-24">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div class="grid gap-4">
+        <figure class="overflow-hidden rounded-2xl border border-gold/20">
+          <img src={IMG.sbHero} alt="Game day group transportation to SoFi Stadium" class="aspect-[16/10] w-full object-cover" loading="lazy" width="1280" height="800" />
+        </figure>
+        <figure class="overflow-hidden rounded-2xl border border-gold/20">
+          <img src={IMG.sbBus} alt="Party bus for Super Bowl group ride in Orange County" class="aspect-[16/9] w-full object-cover" loading="lazy" width="1024" height="683" />
+        </figure>
+      </div>
+      <div>
+        <p class="eyebrow">Sunday, February 14, 2027 · SoFi Stadium, Inglewood</p>
+        <h2 class="mt-4 font-display text-2xl font-bold text-white md:text-[34px]">Super Bowl LXI Game-Day Transport</h2>
+        <p class="mt-5 text-[15px] leading-[1.85] text-white/75">
+          The big game lands at SoFi Stadium in Inglewood, about 30 minutes away. Skip the parking headache and surge pricing. Load your crew into one vehicle, arrive together, and get picked up after the final whistle.
+        </p>
+        <ul class="mt-6 grid gap-3.5">
+          {[
+            'Round-trip and one-way game-day transfers, with traffic built into the plan.',
+            'Pre-game drop-off and a set pickup time after the game.',
+            'Party buses and limos for small crews and big groups.',
+            'TVs, sound, and a comfortable ride so the party starts on the way.',
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-[15px] leading-snug text-white/80">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold/40">
+                <Icon name="check" class="h-3 w-3 text-gold" />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={`tel:${tel}`} class="btn-gold">Reserve Game-Day Ride</a>
+          <a href="/services/party-bus-rental/" class="btn-outline">View Party Buses</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section id="fleet" class="border-b border-line bg-black/40 py-16 md:py-20 scroll-mt-24">
+    <div class="container-site">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow">The Right Ride</p>
+        <h2 class="mt-4 font-display text-2xl font-bold text-white md:text-[34px]">Pick your event vehicle</h2>
+        <p class="mt-4 text-[15px] leading-[1.85] text-white/70">From a sleek SUV to a full party bus, we match the vehicle to your group and your night.</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {fleetPicks.map((v) => (
+          <article class="card-dark flex h-full flex-col overflow-hidden">
+            <img src={v.image} alt={v.alt} class="aspect-[4/3] w-full object-cover" loading="lazy" width="768" height="512" />
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="font-display text-lg font-bold text-white">{v.name}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/65 flex-1">{v.tagline}</p>
+              <a href={v.href} class="mt-5 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.1em] text-gold no-underline hover:text-gold-bright">
+                Explore <Icon name="arrow-right" class="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-b border-line py-16 md:py-20">
+    <div class="container-site mx-auto max-w-3xl">
+      <p class="eyebrow">Questions</p>
+      <h2 class="mt-4 font-display text-2xl font-bold text-white md:text-[34px]">Event transportation FAQs</h2>
+      <div class="mt-8 space-y-3">
+        {faqs.map((f) => (
+          <details class="group rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white">
+              {f.q}
+              <span class="text-xl leading-none text-gold transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-[15px] leading-[1.8] text-white/65">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 md:py-20">
+    <div class="container-site mx-auto max-w-3xl text-center">
+      <p class="eyebrow">Ready when you are</p>
+      <h2 class="mt-4 font-display text-2xl font-bold text-white md:text-[34px]">Lock in your Winter Formal or Super Bowl ride</h2>
+      <p class="mt-4 text-[15px] leading-[1.85] text-white/70">Tell us your date, group size, and pickup areas. We’ll confirm availability and send a clear quote.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={`tel:${tel}`} class="btn-gold">
+          <Icon name="phone" class="h-4 w-4" />
+          Call {site.phoneDisplay}
+        </a>
+        <a href="/contact/" class="btn-outline">Request a Quote</a>
+      </div>
+      <p class="mt-5 text-[13px] text-white/45">5 Star Limo OC · {site.address.city}, {site.address.region} · Serving Orange County &amp; SoFi Stadium, Inglewood</p>
+    </div>
+  </section>
+</BaseLayout>
